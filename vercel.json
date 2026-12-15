@@ -1,4 +1,13 @@
 {
+  "version": 2,
+  "builds": [
+    { "src": "api/index.cjs", "use": "@vercel/node" },
+    { "src": "public/index.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.cjs" },
+    { "src": "/(.*)", "dest": "/public/index.html" }
+  ],
   "functions": {
     "api/index.cjs": {
       "maxDuration": 30
